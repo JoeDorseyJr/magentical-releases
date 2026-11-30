@@ -26,8 +26,8 @@ This repository hosts the public downloads. Each release has the server, the `mg
 ## How it works
 
 ```
-  Phone app  ⇄  encrypted relay  ⇄  magentical-server  →  kiro-cli / codex / agy
-  (Android)      (Cloudflare)        (your computer)       (runs in your project)
+  Phone app  ⇄  encrypted relay  ⇄  magentical-server  →  your coding agent
+  (your phone)                        (your computer)       (runs in your project)
 ```
 
 1. **`magentical-server`** runs in the background on your computer and starts automatically when you log in.
