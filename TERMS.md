@@ -1,0 +1,47 @@
+# Magentical Terms of Service
+
+_Last updated: December 1, 2026_
+
+This is the same agreement published at [https://magentical.app/terms](https://magentical.app/terms).
+
+## 1. Acceptance of Terms
+
+By downloading, installing, or using the Magentical mobile application, companion server daemon (`magentical-server`), `mgtl` CLI, website, or encrypted relay service (collectively, "Magentical"), you agree to be bound by these Terms of Service and our [Privacy Policy](https://magentical.app/privacy). If you do not agree to these terms, do not use Magentical.
+
+## 2. Description of Service & Alpha/Beta Access
+
+Magentical connects your mobile device to AI developer CLI tools running on your own Mac, Windows, or Linux computer or server. Magentical acts as an encrypted coordination and relay interface; actual code execution, file modifications, and agent actions occur locally on your host machine.
+
+Live relay access is currently offered as an invite-only alpha/beta service (allowlist-gated via Google Sign-In). Features, supported protocols, and relay availability may change, be updated, or require upgrading app and server components together. Built-in Demo Mode uses offline scripted sample data and does not connect to a live host computer or execute local commands.
+
+## 3. User Responsibility, Local Execution & Third-Party Tools
+
+Because AI coding agents can execute shell commands and modify files on your computer, you acknowledge and agree that:
+
+- You are solely responsible for reviewing, testing, and approving commands, file edits, and environment configurations performed by local agents.
+- You are responsible for maintaining backups, version control hygiene, and security controls on any paired computer.
+- You are responsible for managing your own API keys, subscriptions, permissions, and compliance with the terms and acceptable-use policies of any third-party AI CLI or model provider you connect (`kiro-cli`, `codex`, `agy`, etc.).
+
+## 4. Acceptable Use & Suspension
+
+You agree not to use Magentical for unlawful activity, to access or control systems you are not authorized to manage, to disrupt or probe relay infrastructure, to evade authentication or rate limits, or to abuse encrypted media transit.
+
+We may suspend or revoke account access or paired-server credentials at any time if we detect abuse, security risk, unauthorized access, or a violation of these Terms. You may stop using Magentical or request account deletion at any time.
+
+## 5. Disclaimer of Warranties
+
+Magentical is provided "AS IS" and "AS AVAILABLE" without warranties of any kind, express or implied, including implied warranties of merchantability, fitness for a particular purpose, or non-infringement. We do not guarantee uninterrupted relay uptime or accurate, secure, or error-free output from third-party AI CLI tools.
+
+## 6. Limitation of Liability & Indemnification
+
+To the maximum extent permitted by law, Magentical and its contributors shall not be liable for any indirect, incidental, special, consequential, or punitive damages, or any loss of data, source code, profits, or business interruption resulting from your use of or inability to use Magentical.
+
+You agree to indemnify and hold harmless Magentical from claims, damages, or expenses arising out of commands executed on your machines, your codebase or content, or your breach of these Terms or third-party AI provider terms.
+
+## 7. Changes to Terms
+
+We may update these Terms of Service from time to time and will update the "Last updated" date above when changes take effect. Continued use of Magentical after updated Terms are posted constitutes acceptance of the revised Terms.
+
+## 8. Contact Information
+
+For questions regarding these Terms of Service or support requests, contact **support@magentical.app**.
