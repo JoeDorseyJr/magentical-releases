@@ -10,9 +10,9 @@ By downloading, installing, or using the Magentical mobile application, companio
 
 ## 2. Description of Service & Alpha/Beta Access
 
-Magentical connects your mobile device to AI developer CLI tools running on your own Mac, Windows, or Linux computer or server. Magentical acts as an encrypted coordination and relay interface; actual code execution, file modifications, and agent actions occur locally on your host machine.
+Magentical connects your mobile device to AI developer CLI tools running on your own Mac, Windows, or Linux computer or server over an encrypted relay hosted on **Cloudflare Workers**, **Cloudflare Durable Objects**, **Cloudflare D1**, and **Cloudflare R2**. Magentical acts as a coordination and encrypted relay interface; actual code execution, file modifications, and agent actions occur locally on your host machine.
 
-Live relay access is currently offered as an invite-only alpha/beta service (allowlist-gated via Google Sign-In). Features, supported protocols, and relay availability may change, be updated, or require upgrading app and server components together. Built-in Demo Mode uses offline scripted sample data and does not connect to a live host computer or execute local commands.
+Live relay access is currently offered as an invite-only alpha/beta service (allowlist-gated via **Google Sign-In / Google OAuth**). Features, supported protocols, and relay availability may change, be updated, or require upgrading app and server components together. Built-in Demo Mode uses offline scripted sample data (after credential verification via **Cloudflare Workers**) and does not connect to a live host computer or execute local commands.
 
 ## 3. User Responsibility, Local Execution & Third-Party Tools
 
@@ -20,17 +20,17 @@ Because AI coding agents can execute shell commands and modify files on your com
 
 - You are solely responsible for reviewing, testing, and approving commands, file edits, and environment configurations performed by local agents.
 - You are responsible for maintaining backups, version control hygiene, and security controls on any paired computer.
-- You are responsible for managing your own API keys, subscriptions, permissions, and compliance with the terms and acceptable-use policies of any third-party AI CLI or model provider you connect (`kiro-cli`, `codex`, `agy`, etc.).
+- You are responsible for managing your own API keys, subscriptions, permissions, and compliance with the terms and acceptable-use policies of any third-party AI CLI or model provider you connect, including `kiro-cli` (AWS / Kiro), `codex` (OpenAI), and `agy` (Google / Antigravity).
 
 ## 4. Acceptable Use & Suspension
 
-You agree not to use Magentical for unlawful activity, to access or control systems you are not authorized to manage, to disrupt or probe relay infrastructure, to evade authentication or rate limits, or to abuse encrypted media transit.
+You agree not to use Magentical for unlawful activity, to access or control systems you are not authorized to manage, to disrupt or probe **Cloudflare Workers**, **Cloudflare Durable Objects**, or **Cloudflare D1** infrastructure, to evade authentication or rate limits, or to abuse encrypted media transit on **Cloudflare R2**.
 
-We may suspend or revoke account access or paired-server credentials at any time if we detect abuse, security risk, unauthorized access, or a violation of these Terms. You may stop using Magentical or request account deletion at any time.
+We may suspend or revoke account access or paired-server credentials in **Cloudflare D1** at any time if we detect abuse, security risk, unauthorized access, or a violation of these Terms. You may stop using Magentical or request account deletion at any time.
 
 ## 5. Disclaimer of Warranties
 
-Magentical is provided "AS IS" and "AS AVAILABLE" without warranties of any kind, express or implied, including implied warranties of merchantability, fitness for a particular purpose, or non-infringement. We do not guarantee uninterrupted relay uptime or accurate, secure, or error-free output from third-party AI CLI tools.
+Magentical is provided "AS IS" and "AS AVAILABLE" without warranties of any kind, express or implied, including implied warranties of merchantability, fitness for a particular purpose, or non-infringement. We do not guarantee uninterrupted **Cloudflare Workers** / **Cloudflare Durable Objects** relay uptime or accurate, secure, or error-free output from third-party AI CLI tools.
 
 ## 6. Limitation of Liability & Indemnification
 
