@@ -1,6 +1,6 @@
 # Magentical Privacy Policy
 
-_Last updated: December 1, 2026_
+_Last updated: December 2, 2026_
 
 This is the same policy published at [https://magentical.app/privacy](https://magentical.app/privacy).
 
@@ -26,7 +26,7 @@ We store only the minimal server-side records needed to authenticate users, pair
 
 - **Account Data (Google Sign-In / Google OAuth):** Email address, Google subject identifier (`google_sub`), optional display name, allowlist/active status, and account creation timestamp stored in **Cloudflare D1**.
 - **Paired Servers & Session Tokens:** Paired server identifiers, user-chosen server display names, credential versions, timestamps, and cryptographically hashed per-device refresh tokens with expiration and last-used timestamps stored in **Cloudflare D1**.
-- **Demo Mode & Abuse Prevention:** Signing in with demo reviewer credentials enters an isolated offline session backed by local sample data. To prevent brute-force login attempts on `POST /auth/demo`, **Cloudflare Workers** temporarily writes a salted/SHA-256 hash of the request IP address along with attempt counts and timestamps to **Cloudflare D1** for 15-minute rate-limiting windows.
+- **Demo Mode, Allowlist Checks & Abuse Prevention:** Signing in with demo reviewer credentials enters an isolated offline session backed by local sample data. To prevent brute-force attempts on `POST /auth/demo` and alpha download verification (`POST /downloads/unlock`), **Cloudflare Workers** temporarily writes a salted/SHA-256 hash of the request IP address along with attempt counts and timestamps to **Cloudflare D1** for 15-minute rate-limiting windows.
 - **Relay Diagnostics & Runtime Logs:** Connection status, protocol versions, error/diagnostic events, and **Cloudflare Workers Observability** transport metadata used solely to keep the relay reliable and secure.
 
 ## 5. Device Permissions
