@@ -26,7 +26,8 @@ We store only the minimal server-side records needed to authenticate users, pair
 
 - **Account Data (Google Sign-In / Google OAuth):** Email address, Google subject identifier (`google_sub`), optional display name, allowlist/active status, and account creation timestamp stored in **Cloudflare D1**.
 - **Paired Servers & Session Tokens:** Paired server identifiers, user-chosen server display names, credential versions, timestamps, and cryptographically hashed per-device refresh tokens with expiration and last-used timestamps stored in **Cloudflare D1**.
-- **Demo Mode, Allowlist Checks & Abuse Prevention:** Signing in with demo reviewer credentials enters an isolated offline session backed by local sample data. To prevent brute-force attempts on `POST /auth/demo` and alpha download verification (`POST /downloads/unlock`), **Cloudflare Workers** temporarily writes a salted/SHA-256 hash of the request IP address along with attempt counts and timestamps to **Cloudflare D1** for 15-minute rate-limiting windows.
+- **Demo Mode, Allowlist Checks & Abuse Prevention:** Signing in with demo reviewer credentials enters an isolated offline session backed by local sample data. To prevent brute-force attempts on `POST /auth/demo`, alpha download verification (`POST /downloads/unlock`), and beta waitlist signups (`POST /downloads/waitlist`), **Cloudflare Workers** temporarily writes a salted/SHA-256 hash of the request IP address along with attempt counts and timestamps to **Cloudflare D1** for 15-minute rate-limiting windows.
+- **Beta Waitlist:** When you request beta access via `POST /downloads/waitlist`, we collect your email address, optional primary platform selection (`android`, `ios`, `macos`, `windows`, or `linux`), signup/update timestamps, and approval timestamp stored in **Cloudflare D1** solely to review and invite prospective testers.
 - **Relay Diagnostics & Runtime Logs:** Connection status, protocol versions, error/diagnostic events, and **Cloudflare Workers Observability** transport metadata used solely to keep the relay reliable and secure.
 
 ## 5. Device Permissions
@@ -47,8 +48,8 @@ The mobile app requests device permissions only for user-initiated features:
 
 Pairing and encryption keys are generated locally and stored via `FlutterSecureStorage` in **Apple iOS Keychain** and **Google Android KeyStore**, and in your computer's local credential/config storage. Chat history and project caches are stored locally on your device in **SQLite (`sqflite`)**, while Demo Mode sessions use isolated in-memory storage cleared when you exit Demo Mode or close the app.
 
-- **Retention:** Account, paired-server, and active session records in **Cloudflare D1** remain active while your account is enabled; demo rate-limit IP hashes in **Cloudflare D1** are automatically pruned after 24 hours; encrypted media blobs in **Cloudflare R2** are deleted on ACK or short TTL expiry.
-- **Account & Data Deletion:** You can clear local chat history, sign out, or disconnect paired machines in App Settings at any time. To request permanent deletion of your server-side account, paired-server records, and session tokens in **Cloudflare D1**, email **privacy@magentical.app** from your registered address.
+- **Retention:** Account, paired-server, beta waitlist, and active session records in **Cloudflare D1** remain active while your account or waitlist entry is enabled; rate-limit IP hashes in **Cloudflare D1** are automatically pruned after 24 hours; encrypted media blobs in **Cloudflare R2** are deleted on ACK or short TTL expiry.
+- **Account & Data Deletion:** You can clear local chat history, sign out, or disconnect paired machines in App Settings at any time. To request permanent deletion of your server-side account, paired-server records, beta waitlist entry, and session tokens in **Cloudflare D1**, email **privacy@magentical.app** from your registered address.
 
 ## 8. Children's Privacy
 
