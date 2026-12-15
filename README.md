@@ -11,43 +11,50 @@
 <p align="center">
   <a href="https://github.com/JoeDorseyJr/magentical-releases/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/JoeDorseyJr/magentical-releases?label=release&color=7c4dff"></a>
   <a href="https://www.npmjs.com/package/magentical"><img alt="npm" src="https://img.shields.io/npm/v/magentical?color=7c4dff"></a>
-  <img alt="Platforms" src="https://img.shields.io/badge/platforms-macOS%20%7C%20Windows%20%7C%20Linux%20%7C%20Android-1a1037">
+  <img alt="Platforms" src="https://img.shields.io/badge/platforms-macOS%20%7C%20Windows%20%7C%20Linux%20%7C%20Android%20%7C%20iOS-1a1037">
   <img alt="Status" src="https://img.shields.io/badge/status-alpha-ff6f91">
 </p>
 
 ---
 
-Magentical connects your phone to the coding agents you already use, **Kiro**, **OpenAI Codex** and **Antigravity**, running on your Mac, Windows or Linux computer. Ask for a change from anywhere, then watch the agent work: replies stream in live, and you see every file it edits as a diff.
+Magentical connects your phone to the AI coding agents running on your Mac, Windows, or Linux computer — including **Kiro CLI**, **Antigravity CLI**, **OpenAI Codex CLI**, **Claude Code CLI**, **GitHub Copilot CLI**, and **Grok Build CLI**. Ask for a change from anywhere, approve tool actions, watch replies and thinking stream live, and inspect line-by-line diffs.
 
-Your code never leaves your computer. The phone and computer talk through an encrypted relay, and messages are **end-to-end encrypted**, so the relay can't read them.
+Your code stays on your computer. The phone and computer communicate through the encrypted Magentical relay, and chats and shared images are **end-to-end encrypted**.
 
-This repository hosts the public downloads. Each release has the server, the `mgtl` command-line tool and the Android app.
+This repository hosts public releases and documentation mirrors. Documentation and downloads live at **[magentical.app](https://magentical.app)**.
 
 ## How it works
 
 ```
-  Phone app  ⇄  encrypted relay  ⇄  magentical-server  →  your coding agent
+  Phone app  ⇄  encrypted relay  ⇄  magentical-server  →  your coding CLI
   (your phone)                        (your computer)       (runs in your project)
 ```
 
-1. **`magentical-server`** runs in the background on your computer and starts automatically when you log in.
-2. You **pair** your phone once by scanning a QR code or typing a PIN.
-3. Messages from your phone reach the server, which runs the agent in your project folder and streams the results back.
+1. **`magentical-server`** runs in the background on your computer and starts automatically when you sign in.
+2. You **pair** your phone once over encrypted HTTPS by scanning a QR code or entering a 6-character PIN + Safety Code.
+3. Messages from your phone reach the server, which runs your chosen coding CLI in your project folder and streams progress and file diffs back.
 
 ## What you get
 
-- 💬 **Chat with your agents** and switch the CLI or model per session.
-- ⚡ **Live progress:** see what the agent is thinking, which tool it's running, and how long it's taken.
-- 📝 **Diffs on your phone** for every file the agent changes, plus Markdown and Mermaid rendering.
-- 🔐 **End-to-end encryption** for messages and shared images.
-- 🔄 **Resilient sessions** that reconnect and pick up where they left off after a dropped connection or server restart.
-- 🖥️ **Local dashboard** at `http://localhost:7765` for pairing, logs and settings.
+- 💬 **Chat across 6 ACP coding CLIs** (`kiro-cli`, `agy`, `codex`, `claude`, `copilot`, `grok`) and pick models per session.
+- 🛡️ **Live tool approvals & rules:** review and approve or deny file/command requests from your phone.
+- ⚡ **Live progress:** see thinking, tool activity, elapsed time, and inline Markdown/Mermaid rendering.
+- 📝 **Diffs on your phone** for every file the agent changes.
+- 🔔 **Push notifications** when runs finish, fail, or wait on your approval.
+- 🔐 **End-to-end encryption** for paired chats, diffs, and shared images.
+- 🖥️ **Local dashboard** at `http://127.0.0.1:7765` for pairing, controls, logs, and diagnostics.
 
 ## Requirements
 
 - macOS 13+ (Apple Silicon or Intel), Windows 10/11 (x64), or Linux (x64 or ARM64)
-- At least one coding CLI installed and signed in: [`kiro-cli`](https://kiro.dev), `codex` or `agy`
-- An Android phone (Android 7.0+). iOS is in internal TestFlight testing.
+- At least one coding CLI installed and signed in:
+  - [`kiro-cli`](https://kiro.dev) (Kiro CLI)
+  - [`agy`](https://antigravity.google/docs/cli-tutorial) (Antigravity CLI)
+  - `codex` + `codex-acp` (OpenAI Codex CLI)
+  - `claude` + `claude-agent-acp` (Anthropic Claude Code CLI)
+  - `copilot` (GitHub Copilot CLI)
+  - `grok` (xAI Grok Build CLI)
+- Android 7.0+ or iPhone/iPad (TestFlight beta)
 
 ## Install the server
 
@@ -61,7 +68,7 @@ npm install -g magentical
 bun add -g magentical
 ```
 
-The same command works everywhere: npm and Bun download only the binary for your computer. Needs Node 18+ or Bun. Don't install with `--omit=optional`, which skips the binary.
+Don't install with `--omit=optional`, which skips the platform binary.
 
 ### macOS: Homebrew
 
@@ -77,17 +84,15 @@ brew services start magentical-server
 curl -fsSL https://github.com/JoeDorseyJr/magentical-releases/releases/latest/download/install-server.sh | bash
 ```
 
-The script installs both binaries, asks for your projects folder, adds the starter agents and sets the server to start at login with a menu bar icon.
-
 ### Windows: Scoop
 
 ```powershell
 scoop bucket add magentical https://github.com/JoeDorseyJr/scoop-magentical
 scoop install magentical-server
-powershell -ExecutionPolicy Bypass -File "$env:USERPROFILE\scoop\apps\magentical-server\current\install-server-windows.ps1"
+mgtl setup
 ```
 
-The setup script asks for your projects folder and registers a login task, so the server starts every time you sign in. No admin rights needed.
+`mgtl setup` configures your projects folder and registers a user-level login startup task (no admin rights needed). You can also run `install-server-windows.ps1` directly from the release assets.
 
 ### Linux: .deb or .rpm
 
@@ -104,16 +109,15 @@ systemctl --user enable --now magentical-server
 
 ## Install the app
 
-**Android:** download `magentical-v<version>.apk` from the [latest release](https://github.com/JoeDorseyJr/magentical-releases/releases/latest) on your phone and open it. Allow "install from unknown sources" if Android asks.
-
-**iOS:** in internal TestFlight testing; public testing comes later.
+- **Android:** download `magentical-v<version>.apk` from [magentical.app/downloads](https://magentical.app/downloads) or the [latest release](https://github.com/JoeDorseyJr/magentical-releases/releases/latest) on your phone and open it.
+- **iOS:** install via your TestFlight beta invitation ([iOS setup guide](https://magentical.app/docs/setup/ios)).
 
 ## Pair your phone
 
-1. Open the Magentical app and **sign in** with Google.
-2. On your computer, open **http://localhost:7765/pair** (or run `mgtl pair`, or use the menu bar icon on macOS).
-3. **Scan the QR code** with the app, or type the computer's address and the 6-character PIN shown on the page.
-4. The app opens **Setup Check**, which confirms the server, your CLIs and your projects folder. Tap **Continue** and start chatting.
+1. Open the Magentical app and choose **Sign in with Google** or **Sign in with Apple**.
+2. On your computer, open **http://localhost:7765/pair** (or run `mgtl pair`, or use the menu bar / tray icon).
+3. **Scan the QR code** with the app, or choose **Enter Manually**, enter the 6-character PIN, and confirm the 6-digit **Safety Code**.
+4. Review **Setup Check** to confirm your server, installed CLIs, and projects folder.
 
 ## Everyday commands
 
@@ -121,37 +125,16 @@ systemctl --user enable --now magentical-server
 |---|---|
 | `mgtl status` | Show whether the server is running and paired |
 | `mgtl pair` | Show the pairing QR code and PIN |
+| `mgtl setup` | Configure your projects folder and background startup service |
 | `mgtl logs` | Follow the server log |
-| `mgtl stop` / `mgtl start` | Restart the server |
+| `mgtl stop` / `mgtl start` | Stop or start the server |
 | `mgtl steering` | Print the global and project rules your agents follow |
 
-## Downloads
+## Legal
 
-Every [release](https://github.com/JoeDorseyJr/magentical-releases/releases) includes:
-
-| File | For |
-|---|---|
-| `magentical-server_<ver>_darwin_all.tar.gz` | macOS (universal: Apple Silicon + Intel) |
-| `magentical-server.exe`, `mgtl.exe` | Windows x64 |
-| `magentical-server_<ver>_{amd64,arm64}.deb` | Debian / Ubuntu |
-| `magentical-server-<ver>-1.{x86_64,aarch64}.rpm` | Fedora / RHEL |
-| `magentical-server_<ver>_linux_{amd64,arm64}.tar.gz` | Any Linux |
-| `magentical-v<ver>.apk` | Android |
-| `install-server.sh`, `install-server-windows.ps1` | Install scripts |
-| `checksums.txt` | SHA-256 checksums for every file |
-
-**Signed builds (from v0.12.0):** macOS binaries are signed with Apple Developer ID and notarized by Apple. Windows binaries are signed through Microsoft Artifact Signing.
-
-**Verify a download:**
-
-```bash
-shasum -a 256 -c checksums.txt --ignore-missing
-```
+- [Privacy Policy](PRIVACY.md) (`https://magentical.app/privacy`)
+- [Terms of Service](TERMS.md) (`https://magentical.app/terms`)
 
 ## Release schedule
 
-New releases ship **weekly on Wednesdays**, with urgent fixes as patch releases in between. Versions look like `0.12.0`: the middle number is the month and the last number counts releases within it.
-
-## Status
-
-Magentical is in **alpha**. Expect rough edges, and expect things to change quickly from week to week.
+New releases ship **weekly on Wednesdays**, with urgent fixes as patch releases in between.
