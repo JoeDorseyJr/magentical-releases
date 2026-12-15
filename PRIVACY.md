@@ -1,60 +1,59 @@
-# Magentical Privacy Policy
+---
+title: Magentical Privacy Policy
+lastUpdated: December 13, 2026
+---
 
-_Last updated: December 2, 2026_
+## How Magentical handles your work
 
-This is the same policy published at [https://magentical.app/privacy](https://magentical.app/privacy).
+Your paired computer runs your coding tools and applies changes to your files. Magentical sends prompts, replies, project details, file changes, and images between your devices using end-to-end encryption when your devices are securely paired. The Magentical relay can route these messages without reading their encrypted contents. It can see the account and device identifiers, connection status, and other information needed to deliver traffic and keep the connection working.
 
-## 1. Overview & Core Philosophy
+Your coding tool may send prompts, attachments, or project context to the AI provider you choose. Tools such as Kiro (`kiro-cli`, AWS), Antigravity (`agy`, Google), Codex (`codex`, OpenAI), GitHub Copilot (`copilot`, GitHub), Claude Code (`claude`, Anthropic), and Grok Build (`grok`, xAI) connect to the provider from your computer under your own account or credentials. The provider's privacy policy and your settings with that provider govern what it receives and keeps.
 
-Magentical is built with a **privacy-first, local-first architecture**. Your source code, project files, terminal output, and AI agent runs remain on your own computer. Magentical provides an encrypted bridge between your mobile app and your Mac, Windows, or Linux computer running `magentical-server` — we do not sell, rent, advertise against, or harvest your personal data or codebase.
+We do not sell or rent your personal data or use it for advertising.
 
-## 2. Local Execution & End-to-End Encryption (E2EE)
+## What we collect and why
 
-Magentical executes AI coding agents locally on your paired computer. Application payloads transmitted between your mobile device and `magentical-server` are protected using **X25519 key exchange + HKDF-SHA256 + AES-256-GCM field-level encryption**:
+| Information | How we use it |
+| --- | --- |
+| **Account and sign-in** | When you sign in with Google, we receive your email address, an account identifier, and your display name if available. We use these details and your account status to sign you in and manage access. |
+| **Paired computers and sessions** | When you pair a computer or sign in on a device, we keep pairing identifiers, computer names you choose, and sign-in records. During active pairing, we store short-lived (5-minute) pairing session records in Cloudflare D1 containing hashed pairing codes, hashed PINs, hashed poll secrets, computer hostname, OS, and public encryption keys—never raw pairing secrets or plaintext credentials—and delete them once claimed or expired. These let us connect your devices, keep you signed in, and revoke access when needed. We store hashed copies of refresh tokens. |
+| **Push notification tokens** | If you enable push notifications, we store your device push token and platform (Android or iOS) to deliver status alerts when agent runs or workflows finish, fail, or need attention. Notification payloads contain only opaque routing identifiers and generic status text—never your prompts, code, or replies. |
+| **Download access** | When you verify an invitation on the website, we use the email you enter to check whether you can download an installer. The site remembers the verified email and access in that browser session. Choose **Lock Downloads** to clear this information from the browser. |
+| **Beta waitlist** | When you request beta access, we collect your email and preferred platform if you provide one. We use this information to review requests, manage the waitlist, and contact you about an invitation. |
+| **Abuse prevention** | We use a hashed version of the requesting IP address (and account identifier for pairing checks), attempt counts, and timestamps to limit repeated attempts to pair a computer, access demo sign-in, verify a download invitation, or join the beta waitlist. |
+| **Connection diagnostics** | We use connection status, app and service versions, and error and diagnostic events to operate and protect the relay and troubleshoot connection problems. |
+| **Support and feedback** | If you contact us or send feedback, we use the information you share to respond and investigate. This can include diagnostic reports you choose to send. The app's feedback form uses Google Forms and can include your app and service versions. |
 
-- Prompts, agent responses, project names, file paths, listings, and code diffs are encrypted end-to-end between your devices.
-- The **Cloudflare Workers** and **Cloudflare Durable Objects** relay routes encrypted messages and cannot inspect encrypted payloads.
-- Routing metadata required to deliver traffic (account identifiers, server IDs, connection presence, protocol version, and transport headers) is visible to **Cloudflare Workers** and **Cloudflare Durable Objects**.
+## Photos, screenshots, and device permissions
 
-## 3. Zero-Knowledge Media & Image Transit
+Images you share through Magentical are encrypted before they leave the sending device. We temporarily store the encrypted files for delivery. The service deletes them after it receives confirmation of download, or they expire if delivery is incomplete. Copies saved on your devices are separate from the temporary transfer.
 
-When you upload image attachments or receive screenshots/images from your computer, files are encrypted locally on-device with a unique per-image AES-256-GCM Data Encryption Key (DEK) before uploading ciphertext to **Cloudflare R2** (`/media/:id`). Encrypted media blobs stored temporarily in **Cloudflare R2** are deleted upon download acknowledgment (ACK) or expire automatically after a brief retention window.
+- **Camera.** Scan a pairing code or take a photo you choose to attach.
+- **Photo library.** Choose images to attach to a message.
+- **Local network.** Optional fallback when pairing with an older Magentical Service on your local Wi-Fi.
+- **Notifications.** Deliver status alerts when agent runs or workflows finish, fail, or need attention.
 
-## 4. Information We Collect
+You can change these permissions in your device settings.
 
-We store only the minimal server-side records needed to authenticate users, pair devices, and protect the service:
+## Services that process data
 
-- **Account Data (Google Sign-In / Google OAuth):** Email address, Google subject identifier (`google_sub`), optional display name, allowlist/active status, and account creation timestamp stored in **Cloudflare D1**.
-- **Paired Servers & Session Tokens:** Paired server identifiers, user-chosen server display names, credential versions, timestamps, and cryptographically hashed per-device refresh tokens with expiration and last-used timestamps stored in **Cloudflare D1**.
-- **Demo Mode, Allowlist Checks & Abuse Prevention:** Signing in with demo reviewer credentials enters an isolated offline session backed by local sample data. To prevent brute-force attempts on `POST /auth/demo`, alpha download verification (`POST /downloads/unlock`), and beta waitlist signups (`POST /downloads/waitlist`), **Cloudflare Workers** temporarily writes a salted/SHA-256 hash of the request IP address along with attempt counts and timestamps to **Cloudflare D1** for 15-minute rate-limiting windows.
-- **Beta Waitlist:** When you request beta access via `POST /downloads/waitlist`, we collect your email address, optional primary platform selection (`android`, `ios`, `macos`, `windows`, or `linux`), signup/update timestamps, and approval timestamp stored in **Cloudflare D1** solely to review and invite prospective testers.
-- **Relay Diagnostics & Runtime Logs:** Connection status, protocol versions, error/diagnostic events, and **Cloudflare Workers Observability** transport metadata used solely to keep the relay reliable and secure.
+- **Cloudflare.** Cloudflare Workers and Cloudflare Durable Objects run the relay and handle encrypted HTTPS pairing handshakes. Cloudflare D1 stores account, ephemeral 5-minute pairing session, paired-computer, session, push notification token, waitlist, and abuse-prevention records. Cloudflare R2 holds encrypted images temporarily for delivery. Cloudflare Workers Observability handles service diagnostics, and Cloudflare Email Routing forwards support and privacy email.
+- **Google.** Google Sign-In (Google OAuth) verifies your identity. If your account is not yet approved, we keep your name and email address in our account records so we can approve you, and the app opens a demo with sample data meanwhile. Google Forms processes feedback you submit through the app's feedback form.
+- **Apple.** Sign in with Apple verifies your identity on iPhone and iPad. Apple gives us a stable account identifier and, only if you choose to share them, your name and email address (or Apple's private relay address if you hide your email). If your Apple account is not yet approved, we keep those details in our account records so we can approve you, and the app opens a demo with sample data meanwhile.
+- **Push notifications.** Google Firebase Cloud Messaging and Apple Push Notification service (APNs) deliver status alerts to Android and iOS devices using your device push token. Only generic alert text and opaque routing identifiers transit these push services—never your prompts, code, replies, or other message content.
+- **App distribution.** GitHub hosts the downloadable installers. Apple TestFlight distributes iPhone and iPad beta builds.
+- **Your chosen AI provider.** The coding tool on your computer communicates with the provider you configure, as described above.
 
-## 5. Device Permissions
+## Storage, retention, and your choices
 
-The mobile app requests device permissions only for user-initiated features:
+- **On your devices.** Chat history and project caches are stored locally in SQLite (sqflite). The mobile app uses FlutterSecureStorage with Apple iOS Keychain or Google Android KeyStore for credentials and encryption keys. Pairing and encryption keys are generated locally, and your computer uses its own local storage for credentials and configuration. Demo Mode uses sample data in a separate local session that is cleared when you leave Demo Mode or close the app.
+- **With Magentical.** We keep account, pairing, and session records to provide and manage access. We keep device push notification tokens while notifications are enabled on your signed-in device; push tokens are removed when you sign out, turn off notifications in Settings, or delete your account (and when a push service reports that a token is no longer valid). We keep waitlist records to manage requests and invitations. Older abuse-prevention records are removed during routine cleanup. We keep connection diagnostics for service operation, troubleshooting, and security.
+- **Deleting your data.** You can delete local chat sessions, turn off notifications in Settings, sign out, or disconnect paired computers from the app. To request deletion of your Magentical account, pairing records, sign-in records, push notification tokens, or beta waitlist entry, email [privacy@magentical.app](mailto:privacy@magentical.app) from the address you used. You can manage files on your paired computer and data held by your AI provider separately.
 
-- **Camera:** Scan the QR pairing code shown by your computer, or capture an image you choose to attach to a chat.
-- **Photo Library:** Select images you choose to attach to a chat (encrypted locally before upload to **Cloudflare R2**).
-- **Local Network:** Pair with your own computer over Wi-Fi using its local address and 6-character PIN.
+## Children's privacy
 
-## 6. Cloud Providers & Third-Party AI Services
+Magentical is intended for people who meet the applicable age of digital consent in their jurisdiction and is not directed to children under 13. We do not knowingly collect personal data from children.
 
-- **Cloud Infrastructure (Cloudflare):** **Cloudflare Workers** (API & WebSocket relay compute), **Cloudflare Durable Objects** (session routing & state coordination), **Cloudflare D1** (account allowlist, server records, hashed refresh tokens, and demo rate-limit hashes), **Cloudflare R2** (temporary encrypted media transit), **Cloudflare Workers Observability** (runtime telemetry), and **Cloudflare Email Routing** (forwarding for `@magentical.app` support and privacy addresses).
-- **Authentication (Google):** **Google Sign-In / Google OAuth** verifies user identity during phone sign-in.
-- **Local AI CLIs & Model Providers:** Magentical launches local coding CLIs on your computer — `kiro-cli` (AWS / Kiro), `codex` (OpenAI), and `agy` (Google / Antigravity). Prompts sent to those tools go directly from your computer to the third-party AI provider you configured under your own account or API keys. Magentical does not intercept or resell LLM traffic.
+## Changes and contact
 
-## 7. Security, Retention & Your Deletion Rights
-
-Pairing and encryption keys are generated locally and stored via `FlutterSecureStorage` in **Apple iOS Keychain** and **Google Android KeyStore**, and in your computer's local credential/config storage. Chat history and project caches are stored locally on your device in **SQLite (`sqflite`)**, while Demo Mode sessions use isolated in-memory storage cleared when you exit Demo Mode or close the app.
-
-- **Retention:** Account, paired-server, beta waitlist, and active session records in **Cloudflare D1** remain active while your account or waitlist entry is enabled; rate-limit IP hashes in **Cloudflare D1** are automatically pruned after 24 hours; encrypted media blobs in **Cloudflare R2** are deleted on ACK or short TTL expiry.
-- **Account & Data Deletion:** You can clear local chat history, sign out, or disconnect paired machines in App Settings at any time. To request permanent deletion of your server-side account, paired-server records, beta waitlist entry, and session tokens in **Cloudflare D1**, email **privacy@magentical.app** from your registered address.
-
-## 8. Children's Privacy
-
-Magentical is a developer tool and is not directed at children under 13 (or the applicable age of digital consent in your jurisdiction). We do not knowingly collect personal data from children.
-
-## 9. Changes to This Policy & Contact
-
-We may update this Privacy Policy as Magentical evolves and will reflect updates by revising the "Last updated" date above. For privacy questions or data deletion requests, contact **privacy@magentical.app**.
+We revise the date at the top of this policy when it changes. For questions about this policy or your data, email [privacy@magentical.app](mailto:privacy@magentical.app).
