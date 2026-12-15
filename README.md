@@ -130,6 +130,30 @@ systemctl --user enable --now magentical-server
 | `mgtl stop` / `mgtl start` | Stop or start the server |
 | `mgtl steering` | Print the global and project rules your agents follow |
 
+
+## Downloads
+
+Every [release](https://github.com/JoeDorseyJr/magentical-releases/releases) includes:
+
+| File | For |
+|---|---|
+| `magentical-server_<ver>_darwin_all.tar.gz` | macOS (universal: Apple Silicon + Intel) |
+| `magentical-server.exe`, `mgtl.exe` | Windows x64 |
+| `magentical-server_<ver>_{amd64,arm64}.deb` | Debian / Ubuntu |
+| `magentical-server-<ver>-1.{x86_64,aarch64}.rpm` | Fedora / RHEL |
+| `magentical-server_<ver>_linux_{amd64,arm64}.tar.gz` | Any Linux |
+| `magentical-v<ver>.apk` | Android |
+| `install-server.sh`, `install-server-windows.ps1` | Install scripts |
+| `checksums.txt` | SHA-256 checksums for every file |
+
+**Signed builds:** macOS binaries are signed with Apple Developer ID and notarized by Apple. Windows binaries are signed through Microsoft Artifact Signing.
+
+**Verify a download:**
+
+```bash
+shasum -a 256 -c checksums.txt --ignore-missing
+```
+
 ## Legal
 
 - [Privacy Policy](PRIVACY.md) (`https://magentical.app/privacy`)
